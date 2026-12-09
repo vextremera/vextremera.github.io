@@ -24,7 +24,7 @@
     let mx = innerWidth / 2, my = innerHeight / 2, rx = mx, ry = my;
     addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; }, { passive: true });
     (function loop() {
-      rx = lerp(rx, mx, .18); ry = lerp(ry, my, .18);
+      rx = reduce ? mx : lerp(rx, mx, .18); ry = reduce ? my : lerp(ry, my, .18); // con movimiento reducido el anillo no se queda atrás
       dot.style.transform = `translate(${mx}px,${my}px)`;
       ring.style.transform = `translate(${rx}px,${ry}px)`;
       requestAnimationFrame(loop);
@@ -268,12 +268,12 @@
     const MAIL = 'vicres43@gmail.com';
     const err = $('[data-form-err]', form), done = $('[data-form-done]', form), send = $('[data-form-send]', form);
     const val = n => form.elements[n].value.trim();
-    const fail = (name, msg) => { const f = form.elements[name]; f.setAttribute('aria-invalid', 'true'); err.textContent = msg; f.focus(); };
+    const fail = (name, msg) => { const f = form.elements[name]; f.setAttribute('aria-invalid', 'true'); f.setAttribute('aria-describedby', err.id); err.textContent = msg; f.focus(); };
     const finish = (title, text) => {
       $('[data-form-done-title]', form).textContent = title; $('[data-form-done-text]', form).textContent = text;
       form.classList.add('is-done'); done.hidden = false; done.focus();
     };
-    form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); err.textContent = ''; });
+    form.addEventListener('input', e => { e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); err.textContent = ''; });
     form.addEventListener('submit', async e => {
       e.preventDefault();
       if (val('_gotcha')) return; // campo trampa: solo lo rellenan los bots

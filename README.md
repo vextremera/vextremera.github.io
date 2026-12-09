@@ -15,7 +15,7 @@ compilación: lo que hay en el repositorio es lo que se publica.
 | `index.html` | La página entera, con todo el texto. |
 | `styles.css` | Los estilos. Arriba del todo están los tokens: color, tipografía, espaciado, radios, sombras, movimiento y capas. |
 | `main.js` | Las partículas del nombre, las demostraciones de servicios, la navegación y el formulario. |
-| `assets/` | Mi foto y las portadas de los proyectos, en WebP. |
+| `assets/` | Mi foto y las portadas de los proyectos, en WebP, y `og.jpg`, la imagen que sale al compartir el enlace (una captura del hero a 1200×630). |
 
 Algunas piezas que no se ven a simple vista:
 
