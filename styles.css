@@ -108,6 +108,7 @@
   --accent-text: hsl(var(--hue) 85% 24%);
   --accent-2: hsl(calc(var(--hue) + 150) 80% 58%);
   --shadow-color: rgba(0, 0, 0, .25);
+  --danger: #b3261e;                           /* el rojo claro no se lee sobre crema (2,4:1); este da 5,6:1 */
 }
 
 /* Sección en el tono contrario al tema: rompe la continuidad del fondo.
@@ -147,6 +148,12 @@ em { font-style: normal; color: var(--accent-text); }
 :focus-visible { outline: 2px solid var(--accent-text); outline-offset: 3px; }
 /* sobre fondo de acento, el foco pasa a tinta para seguir viéndose */
 .contact :focus-visible, .nav.is-on-accent :focus-visible { outline-color: var(--accent-ink); }
+/* destino del enlace de salto: recibe el foco, pero no hace falta dibujarlo alrededor de toda la página */
+main:focus { outline: none; }
+
+/* Enlace para saltar la navegación con teclado: fuera de pantalla hasta que recibe el foco */
+.skip { position: fixed; top: var(--sp-3); left: var(--sp-3); z-index: var(--z-cursor); padding: var(--sp-2) var(--sp-4); border-radius: var(--radius-pill); background: var(--accent); color: var(--accent-ink); font-weight: var(--fw-bold); translate: 0 -200%; }
+.skip:focus-visible { translate: 0 0; outline-color: var(--fg); }
 
 /* ───────── Pastilla: chip del hero, etiquetas y sello de la foto ───────── */
 .pill { display: inline-flex; align-items: center; gap: var(--sp-2); padding: var(--sp-2) var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius-pill); font-size: var(--text-sm); }
@@ -261,9 +268,10 @@ em { font-style: normal; color: var(--accent-text); }
 
 /* ───────── Secciones comunes ───────── */
 section { position: relative; }
-.eyebrow { color: var(--accent-text); margin-bottom: var(--sp-6); }
+.eyebrow { color: var(--accent-text); margin-bottom: var(--sp-6); font-weight: inherit; } /* a veces es un h2: mismo aspecto */
 .title { font-size: var(--text-4xl); font-weight: var(--fw-heavy); line-height: var(--lh-display); letter-spacing: var(--track-tight); }
-.reveal { opacity: 0; translate: 0 var(--sp-10); transition: opacity var(--t-slower) var(--ease), translate var(--t-slower) var(--ease); }
+/* solo se esconde si hay JavaScript para mostrarlo después (la clase .js la pone el <head>); :where() mantiene la especificidad de antes */
+:where(.js) .reveal { opacity: 0; translate: 0 var(--sp-10); transition: opacity var(--t-slower) var(--ease), translate var(--t-slower) var(--ease); }
 .reveal.is-in { opacity: 1; translate: 0 0; }
 
 /* ───────── Sobre mí (sección en tono contrario) ───────── */
@@ -453,8 +461,9 @@ input[type=range]:disabled { opacity: .4; pointer-events: none; }
 .field > legend { margin-bottom: var(--sp-2); }
 .field input, .field textarea { width: 100%; padding: var(--sp-3) var(--sp-4); border: 1px solid var(--line); border-radius: var(--radius-md); background: var(--surface); color: var(--fg); font: inherit; resize: vertical; transition: border-color var(--t-fast), background var(--t-fast); }
 .field input:hover, .field textarea:hover { border-color: color-mix(in srgb, var(--fg) 40%, transparent); }
-.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent-text); background: var(--surface-2); }
+.field input:focus, .field textarea:focus { outline: none; border-color: var(--accent-text); box-shadow: 0 0 0 1px var(--accent-text); background: var(--surface-2); } /* foco de 2px: con 1px el cambio apenas se ve */
 .field [aria-invalid="true"] { border-color: var(--danger); }
+.field [aria-invalid="true"]:focus { border-color: var(--danger); box-shadow: 0 0 0 1px var(--danger); }
 .opts { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
 .opt { position: relative; }
 .opt input { position: absolute; inset: 0; margin: 0; opacity: 0; }
@@ -508,7 +517,7 @@ body::after { content: ""; position: fixed; inset: 0; z-index: var(--z-grain); p
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; translate: none; }
+  :where(.js) .reveal { opacity: 1; translate: none; }
   .statement__word { opacity: 1; }
   .card { transform: none !important; filter: none !important; }
   .btn:hover { translate: none; }
