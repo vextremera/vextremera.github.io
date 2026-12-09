@@ -22,9 +22,10 @@
     <a href="#sobre-mi" data-cursor="link">Sobre mí</a>
     <a href="#servicios" data-cursor="link">Servicios</a>
     <a href="#proyectos" data-cursor="link">Proyectos</a>
-    <a href="#laboratorio" data-cursor="link">Laboratorio</a>
+    <a href="#bitacora" data-cursor="link">Bitácora</a>
   </nav>
   <div class="nav__right">
+    <button type="button" class="theme" aria-pressed="false" data-theme-toggle data-cursor="link"><span class="sr-only">Tema claro</span><i aria-hidden="true"></i></button>
     <a href="#contacto" class="btn btn--small magnetic nav__cta" data-cursor="link">Hablemos</a>
     <button type="button" class="burger" aria-expanded="false" aria-controls="menu" data-burger>
       <span class="sr-only">Abrir menú</span><i></i><i></i>
@@ -37,7 +38,7 @@
     <a href="#sobre-mi"><span class="mono">01</span>Sobre mí</a>
     <a href="#servicios"><span class="mono">02</span>Servicios</a>
     <a href="#proyectos"><span class="mono">03</span>Proyectos</a>
-    <a href="#laboratorio"><span class="mono">04</span>Laboratorio</a>
+    <a href="#bitacora"><span class="mono">04</span>Bitácora</a>
     <a href="#contacto"><span class="mono">05</span>Hablemos</a>
   </nav>
   <p class="mono menu__foot">vicres43@gmail.com</p>
@@ -94,97 +95,83 @@
   </div>
 </section>
 
-<!-- 03 SERVICIOS: se demuestran, no se explican -->
-<section class="services" id="servicios">
-  <div class="wrap">
-    <p class="eyebrow mono">02 — Qué hago diferente</p>
-    <h2 class="title">Lo que te llevas,<br><em>funcionando.</em></h2>
+<!-- 03 SERVICIOS: un banco de pruebas. Nada se mueve hasta que el visitante toca algo. -->
+<section class="bench" id="servicios">
+  <div class="wrap bench__head">
+    <div>
+      <p class="eyebrow mono">02 — Qué hago diferente</p>
+      <h2 class="title">Pruébala tú.<br><em>Intenta romperla.</em></h2>
+    </div>
+    <p class="bench__lead">Abajo tienes la web de un bar inventado, hecha como hago las de mis clientes. Cámbiale el ancho, ponle mala cobertura o pásala a otro idioma. Lo que ves es lo que pasa de verdad.</p>
   </div>
 
-  <div class="wrap stack">
-
-    <article class="card" style="--i: 0">
-      <div class="card__info">
-        <span class="card__n mono">A</span>
-        <h3>Se adapta sola</h3>
-        <p>Tu web se recoloca sola para verse bien en el móvil, en una tablet y en el ordenador. Mira el recuadro: lo está haciendo ahora.</p>
-        <ul class="tags mono"><li class="pill pill--sm">Móvil</li><li class="pill pill--sm">Tablet</li><li class="pill pill--sm">Ordenador</li></ul>
-      </div>
-      <div class="card__demo">
-        <!-- demo real: un contenedor que se redimensiona y se reorganiza solo -->
-        <div class="rsz">
-          <div class="rsz__bar"><i></i><i></i><i></i></div>
-          <div class="rsz__frame">
-            <div class="rsz__in">
-              <div class="rsz__hero"></div>
-              <div class="rsz__c"></div><div class="rsz__c"></div><div class="rsz__c"></div>
+  <div class="wrap bench__grid">
+    <div class="rig">
+      <div class="rig__ruler mono" aria-hidden="true"><span data-bench-px>1000 px</span><span data-bench-device>Ordenador</span></div>
+      <div class="rig__track">
+        <div class="rig__stage" data-bench-stage>
+          <!-- la web de muestra: se reorganiza con container queries según el ancho de .rig__stage -->
+          <div class="site" data-site lang="es" tabindex="0" role="region" aria-label="Web de muestra de un bar">
+            <header class="site__bar">
+              <b class="site__logo">Cala Brava</b>
+              <nav class="site__nav" aria-label="Menú de la web de muestra"><span data-t="nav1">Carta</span><span data-t="nav2">Reservas</span><span data-t="nav3">Dónde estamos</span></nav>
+              <span class="site__burger" aria-hidden="true"><i></i><i></i><i></i></span>
+            </header>
+            <div class="site__hero" data-at=".35">
+              <div class="site__art" data-at="1" aria-hidden="true"><i class="site__sun"></i><i class="site__sea"></i><i class="site__boat"></i></div>
+              <div class="site__copy" data-at=".2">
+                <p class="site__kicker" data-t="kicker">Lloret de Mar · desde 1987</p>
+                <p class="site__h" data-t="h">Tapas frente al mar</p>
+                <p class="site__p" data-t="p">Cocina de siempre, vermut a mediodía y la mesa con vistas que te guardamos.</p>
+                <span class="site__btn" data-t="cta">Reservar mesa</span>
+              </div>
             </div>
-          </div>
-          <p class="mono rsz__cap">Ordenador ⇄ móvil</p>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" style="--i: 1">
-      <div class="card__info">
-        <span class="card__n mono">B</span>
-        <h3>Abre al instante</h3>
-        <p>El círculo marca lo que ha tardado esta página en abrirse en tu pantalla, medido ahora mismo. La tuya la hago igual de ligera.</p>
-        <ul class="tags mono"><li class="pill pill--sm">Ligera</li><li class="pill pill--sm">Sin esperas</li></ul>
-      </div>
-      <div class="card__demo">
-        <div class="gauge">
-          <svg viewBox="0 0 120 120" aria-hidden="true">
-            <circle class="gauge__bg" cx="60" cy="60" r="52"/>
-            <circle class="gauge__fg" cx="60" cy="60" r="52" pathLength="100"/>
-          </svg>
-          <b class="gauge__n" data-load>–</b>
-          <span class="mono gauge__l">segundos</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" style="--i: 2">
-      <div class="card__info">
-        <span class="card__n mono">C</span>
-        <h3>Se nota viva</h3>
-        <p>Detalles que responden cuando pasas el ratón o tocas la pantalla. Sube arriba del todo y mueve el cursor sobre mi nombre.</p>
-        <ul class="tags mono"><li class="pill pill--sm">Ratón</li><li class="pill pill--sm">Táctil</li></ul>
-      </div>
-      <div class="card__demo">
-        <div class="orbit">
-          <i class="orbit__core"></i>
-          <span class="orbit__r orbit__r--1"><i></i></span>
-          <span class="orbit__r orbit__r--2"><i></i></span>
-          <span class="orbit__r orbit__r--3"><i></i></span>
-        </div>
-      </div>
-    </article>
-
-    <article class="card" style="--i: 3">
-      <div class="card__info">
-        <span class="card__n mono">D</span>
-        <h3>Habla idiomas</h3>
-        <p>Hago tu web en varios idiomas para que te entienda quien viene de fuera. Trabajo en español, catalán e inglés. Cambia el idioma del recuadro.</p>
-        <ul class="tags mono"><li class="pill pill--sm">Turismo</li><li class="pill pill--sm">Clientes de fuera</li></ul>
-      </div>
-      <div class="card__demo">
-        <div class="langs" data-langs>
-          <div class="langs__tabs" role="group" aria-label="Idioma de la demostración">
-            <button type="button" class="pill pill--sm langs__btn" data-lang="es" aria-pressed="true" data-cursor="link">Español</button>
-            <button type="button" class="pill pill--sm langs__btn" data-lang="ca" aria-pressed="false" data-cursor="link">Català</button>
-            <button type="button" class="pill pill--sm langs__btn" data-lang="en" aria-pressed="false" data-cursor="link">English</button>
-          </div>
-          <div class="langs__site" lang="es" aria-live="off">
-            <p class="mono langs__label" lang="es">Tu web</p>
-            <b data-l="title">Bienvenidos</b>
-            <p data-l="text">Reserva tu mesa en un minuto.</p>
-            <span class="btn btn--small langs__cta" data-l="cta">Reservar</span>
+            <ul class="site__menu" data-at=".6">
+              <li><i style="--c: #c4532d"></i><span data-t="d1">Patatas bravas</span><b>6,50 €</b></li>
+              <li><i style="--c: #2f5d62"></i><span data-t="d2">Pulpo a la brasa</span><b>14 €</b></li>
+              <li><i style="--c: #d9a441"></i><span data-t="d3">Vermut de la casa</span><b>3,50 €</b></li>
+            </ul>
+            <p class="site__foot" data-at=".2" data-t="foot">Abierto todos los días de 12 a 24 h</p>
           </div>
         </div>
+        <span class="rig__grip" data-bench-grip aria-hidden="true"><i></i></span>
       </div>
-    </article>
+    </div>
 
+    <div class="tests">
+      <div class="test">
+        <label class="test__label mono" for="bench-w"><span>01</span>Pantalla</label>
+        <input type="range" id="bench-w" min="320" max="1000" step="10" value="1000" data-bench-width aria-valuetext="1000 píxeles, ordenador">
+        <p class="test__hint" data-bench-hint>Arrastra la barra o el borde de la web.</p>
+      </div>
+
+      <fieldset class="test">
+        <legend class="test__label mono"><span>02</span>Conexión</legend>
+        <div class="seg" data-bench-net>
+          <label><input type="radio" name="bench-net" value="fibra"><span>Fibra</span></label>
+          <label><input type="radio" name="bench-net" value="4g"><span>4G</span></label>
+          <label><input type="radio" name="bench-net" value="lenta"><span>Mala cobertura</span></label>
+        </div>
+        <div class="race" data-race>
+          <div class="race__row"><span class="mono">Esta web</span><i class="race__bar"><b data-race-me></b></i><output class="mono" data-race-me-t>–</output></div>
+          <div class="race__row race__row--them"><span class="mono">Web media</span><i class="race__bar"><b data-race-them></b></i><output class="mono" data-race-them-t>–</output></div>
+          <p class="race__note mono" data-race-note>Elige una conexión: las dos webs cargan a la vez.</p>
+        </div>
+      </fieldset>
+
+      <fieldset class="test">
+        <legend class="test__label mono"><span>03</span>Idioma</legend>
+        <div class="seg" data-bench-lang>
+          <label><input type="radio" name="bench-lang" value="es" checked><span>Español</span></label>
+          <label><input type="radio" name="bench-lang" value="ca"><span>Català</span></label>
+          <label><input type="radio" name="bench-lang" value="en"><span>English</span></label>
+        </div>
+      </fieldset>
+
+      <ol class="log mono" data-bench-log aria-live="polite" aria-label="Resultado de las pruebas">
+        <li class="log__empty">Aún no has probado nada.</li>
+      </ol>
+    </div>
   </div>
 </section>
 
@@ -216,36 +203,72 @@
   </div>
 </section>
 
-<!-- 05 LABORATORIO: la web se re-diseña en directo -->
-<section class="lab" id="laboratorio" data-accent-zone>
-  <div class="wrap lab__grid">
-    <div>
+<!-- 05 BITÁCORA: casos reales sacados del historial de este repositorio, cada uno enlazado a su cambio en GitHub -->
+<section class="diary" id="bitacora" data-accent-zone>
+  <div class="wrap diary__grid">
+    <div class="diary__intro">
       <p class="eyebrow mono">04 — Cómo soy</p>
-      <h2 class="title">Toca <em>algo.</em><br>Lo digo en serio.</h2>
-      <p class="lab__p">Así trabajo los cambios de diseño: toco un valor y se actualiza la web entera. Cada control de aquí reescribe esta página en tiempo real.</p>
+      <h2 class="title">No me creas.<br><em>Lee el registro.</em></h2>
+      <p class="diary__p">Cada cambio que hago queda apuntado: qué fallaba, qué hice y por qué. Estos cuatro son de esta misma web. Ábrelos en GitHub y compruébalo.</p>
     </div>
 
-    <form class="panel" onsubmit="return false" aria-label="Panel de diseño en vivo">
-      <div class="panel__head mono"><span>design-tokens.css</span><button type="button" class="panel__reset" data-reset data-cursor="link">reset</button></div>
+    <div class="entries">
+      <details class="entry" name="bitacora" open>
+        <summary data-cursor="link">
+          <time class="mono" datetime="2026-11-12">12·11·26</time>
+          <span class="entry__t">La página daba saltos en el móvil</span>
+          <span class="diff mono" aria-label="5 líneas añadidas, 3 quitadas"><i class="diff__n">+5 −3</i><i class="diff__q" aria-hidden="true"><b class="a"></b><b class="a"></b><b class="a"></b><b class="d"></b><b class="d"></b></i></span>
+        </summary>
+        <dl class="entry__body">
+          <div><dt class="mono">Qué fallaba</dt><dd>Dos recuadros animados cambiaban de alto cada pocos segundos y todo lo de debajo se movía.</dd></div>
+          <div><dt class="mono">Qué hice</dt><dd>Medí los dos estados y les di la misma altura. El texto en inglés, que ocupaba una línea menos, tiene sus dos líneas reservadas.</dd></div>
+          <div><dt class="mono">Por qué te importa</dt><dd>Si el texto se mueve mientras lees, acabas pulsando donde no querías. Google lo mide y lo penaliza.</dd></div>
+        </dl>
+        <a class="entry__link mono" href="https://github.com/vextremera/vextremera.github.io/commit/9bc4c880db4d4c45048d25e9c92795cde9ee2cd3" target="_blank" rel="noopener" data-cursor="link">Ver el cambio 9bc4c88 en GitHub ↗</a>
+      </details>
 
-      <label class="ctl"><span class="mono">--color</span>
-        <input type="range" min="0" max="360" value="78" data-var="h"><output>78</output></label>
+      <details class="entry" name="bitacora">
+        <summary data-cursor="link">
+          <time class="mono" datetime="2026-11-12">12·11·26</time>
+          <span class="entry__t">El titular se pegaba al borde en pantallas grandes</span>
+          <span class="diff mono" aria-label="2 líneas añadidas, 1 quitada"><i class="diff__n">+2 −1</i><i class="diff__q" aria-hidden="true"><b class="a"></b><b class="a"></b><b class="a"></b><b class="d"></b><b class="d"></b></i></span>
+        </summary>
+        <dl class="entry__body">
+          <div><dt class="mono">Qué fallaba</dt><dd>Por encima de 1440 px de ancho, el titular iba pegado a la izquierda mientras el resto de la página estaba centrado.</dd></div>
+          <div><dt class="mono">Qué hice</dt><dd>El bloque usa ahora el mismo ancho máximo que las demás secciones. Tres líneas de CSS.</dd></div>
+          <div><dt class="mono">Por qué te importa</dt><dd>Pruebo en pantallas que yo no uso. Tus clientes no tienen todos el mismo portátil que tú.</dd></div>
+        </dl>
+        <a class="entry__link mono" href="https://github.com/vextremera/vextremera.github.io/commit/549e22d9a4017464cd50f7b0d53c96f1a5f223b5" target="_blank" rel="noopener" data-cursor="link">Ver el cambio 549e22d en GitHub ↗</a>
+      </details>
 
-      <label class="ctl"><span class="mono">--radio</span>
-        <input type="range" min="0" max="48" value="18" data-var="r"><output>18px</output></label>
+      <details class="entry" name="bitacora">
+        <summary data-cursor="link">
+          <time class="mono" datetime="2026-09-16">16·09·26</time>
+          <span class="entry__t">Física para 43 logos sin cargar una librería</span>
+          <span class="diff mono" aria-label="1049 líneas añadidas"><i class="diff__n">+1049</i><i class="diff__q" aria-hidden="true"><b class="a"></b><b class="a"></b><b class="a"></b><b class="a"></b><b class="a"></b></i></span>
+        </summary>
+        <dl class="entry__body">
+          <div><dt class="mono">Qué fallaba</dt><dd>Quería 43 logos que caen, chocan y se arrastran. La librería habitual, Matter.js, son unos 25 KB comprimidos.</dd></div>
+          <div><dt class="mono">Qué hice</dt><dd>Escribí el motor a mano: unos 3 KB. Los logos siguen siendo una lista de verdad, así que un lector de pantalla los lee.</dd></div>
+          <div><dt class="mono">Por qué te importa</dt><dd>No meto una librería por costumbre. Cada KB que no se descarga es espera que se ahorra quien visita tu web.</dd></div>
+        </dl>
+        <a class="entry__link mono" href="https://github.com/vextremera/vextremera.github.io/commit/95318672c79c5c3cf03bf6765ac7ccc8cda0442a" target="_blank" rel="noopener" data-cursor="link">Ver el cambio 9531867 en GitHub ↗</a>
+      </details>
 
-      <div class="ctl ctl--switch"><span class="mono">--tema</span>
-        <button type="button" class="switch" role="switch" aria-checked="false" data-theme-toggle data-cursor="link"><i></i><span class="sr-only">Cambiar tema claro u oscuro</span></button>
-        <output>oscuro</output></div>
-
-      <div class="panel__preview">
-        <div class="mini">
-          <div class="mini__img"></div>
-          <div><b>Vista previa</b><p>Así queda un componente.</p></div>
-          <button type="button" class="btn btn--small" data-cursor="link">Botón</button>
-        </div>
-      </div>
-    </form>
+      <details class="entry" name="bitacora">
+        <summary data-cursor="link">
+          <time class="mono" datetime="2026-09-17">17·09·26</time>
+          <span class="entry__t">Un cursor que no cambiaba al arrastrar</span>
+          <span class="diff mono" aria-label="92 líneas añadidas, 22 quitadas"><i class="diff__n">+92 −22</i><i class="diff__q" aria-hidden="true"><b class="a"></b><b class="a"></b><b class="a"></b><b class="a"></b><b class="d"></b></i></span>
+        </summary>
+        <dl class="entry__body">
+          <div><dt class="mono">Qué fallaba</dt><dd>Al agarrar una ficha seguía saliendo la mano abierta. Dos reglas de estilo se pisaban y ganaba la que no tocaba.</dd></div>
+          <div><dt class="mono">Qué hice</dt><dd>Encontré por qué ganaba, lo corregí y lo comprobé en los dos temas: once elementos, cada uno con su cursor.</dd></div>
+          <div><dt class="mono">Por qué te importa</dt><dd>Busco la causa en lugar de poner un parche, y la dejo escrita para que no vuelva a pasar.</dd></div>
+        </dl>
+        <a class="entry__link mono" href="https://github.com/vextremera/vextremera.github.io/commit/c2493a9d8da9da60e082adeb7801abf192ffa7ed" target="_blank" rel="noopener" data-cursor="link">Ver el cambio c2493a9 en GitHub ↗</a>
+      </details>
+    </div>
   </div>
 </section>
 
