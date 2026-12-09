@@ -366,6 +366,7 @@ section { position: relative; }
 .case__go svg { width: 40%; }
 .case:hover .case__go, .case:focus-visible .case__go { rotate: 45deg; scale: 1.1; }
 .case:active .case__go { scale: .94; }
+.case__facts + .case { margin-top: var(--sp-18); }
 .case__facts { display: grid; grid-template-columns: 7fr 5fr; gap: var(--gap-fluid); align-items: start; margin-top: var(--sp-8); }
 .case__result { font-size: var(--text-xl); font-weight: var(--fw-bold); line-height: var(--lh-snug); letter-spacing: var(--track-snug); }
 .case__meta div { display: flex; justify-content: space-between; gap: var(--sp-4); padding: var(--sp-3) 0; border-top: 1px solid var(--line); }
