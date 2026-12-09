@@ -5,6 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Victor Extremera — Desarrollador web freelance</title>
 <meta name="description" content="Victor Extremera, desarrollador web freelance en Lloret de Mar. Webs a medida, tiendas online y paneles de gestión, de la base de datos a la interfaz.">
+<link rel="canonical" href="https://vextremera.github.io/">
+<meta name="theme-color" content="#0a0a0d">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:site_name" content="Victor Extremera">
+<meta property="og:url" content="https://vextremera.github.io/">
+<meta property="og:title" content="Victor Extremera — Desarrollador web freelance">
+<meta property="og:description" content="Webs a medida, tiendas online y paneles de gestión, de la base de datos a la interfaz. Desde Lloret de Mar.">
+<meta property="og:image" content="https://vextremera.github.io/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Portada de la web: «Hago la web de tu negocio», con la foto de Victor y su nombre en grande.">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Victor Extremera","jobTitle":"Desarrollador web freelance","url":"https://vextremera.github.io/","image":"https://vextremera.github.io/assets/victor.webp","address":{"@type":"PostalAddress","addressLocality":"Lloret de Mar","addressCountry":"ES"},"knowsLanguage":["es","ca","en"],"sameAs":["https://www.linkedin.com/in/victor-extremera-7b461229a","https://github.com/vextremera"]}
+</script>
+<!-- marca que hay JavaScript antes de pintar: sin él, lo que aparece al hacer scroll se ve desde el principio -->
+<script>document.documentElement.classList.add('js')</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230a0a0d'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%23c6ff3d'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,6 +30,8 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+
+<a class="skip" href="#main">Saltar al contenido</a>
 
 <div class="progress" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><i class="cursor__dot"></i><i class="cursor__ring"></i></div>
@@ -43,7 +63,7 @@
   <p class="mono menu__foot">vicres43@gmail.com</p>
 </div>
 
-<main>
+<main id="main" tabindex="-1">
 
 <!-- 01 HERO -->
 <section class="hero" id="inicio">
@@ -82,13 +102,13 @@
 <!-- 02 SOBRE MÍ -->
 <section class="about tone-alt" id="sobre-mi">
   <div class="wrap">
-    <p class="eyebrow mono">01 — Quién soy</p>
+    <h2 class="eyebrow mono">01 — Quién soy</h2>
     <p class="statement" data-words>Soy Victor, desarrollador web en Lloret de Mar. Monto la interfaz y también la API y la base de datos que hay debajo, así que no prometo cosas imposibles. Trabajo en español, catalán e inglés, y cuido los detalles que casi nadie mira.</p>
 
     <dl class="facts">
-      <div class="reveal"><dt class="mono">Commits en GitHub</dt><dd><span data-count="268" data-gh="commits">0</span></dd></div>
-      <div class="reveal"><dt class="mono">Repositorios</dt><dd><span data-count="4" data-gh="repos">0</span></dd></div>
-      <div class="reveal"><dt class="mono">Titulaciones</dt><dd>+<span data-count="4">0</span></dd></div>
+      <div class="reveal"><dt class="mono">Commits en GitHub</dt><dd><span data-count="268" data-gh="commits">268</span></dd></div>
+      <div class="reveal"><dt class="mono">Repositorios</dt><dd><span data-count="4" data-gh="repos">4</span></dd></div>
+      <div class="reveal"><dt class="mono">Titulaciones</dt><dd>+<span data-count="4">4</span></dd></div>
       <div class="reveal"><dt class="mono">Idiomas</dt><dd class="facts__list"><span lang="es">Español</span><span lang="ca">Català</span><span lang="en">English</span></dd></div>
     </dl>
   </div>
@@ -192,12 +212,12 @@
 <section class="work" id="proyectos">
   <div class="wrap">
     <div class="work__head">
-      <p class="eyebrow mono">03 — Trabajo seleccionado</p>
+      <h2 class="eyebrow mono">03 — Trabajo seleccionado</h2>
       <p class="mono work__count">Caso principal</p>
     </div>
 
     <a href="https://victorextremera.cat" target="_blank" rel="noopener" class="case" data-cursor="view">
-      <img src="assets/arcadia.webp" alt="Portada de ARCADIA: un cocinero termina de emplatar mientras vierte aceite con una cuchara, con el nombre del restaurante superpuesto." width="1600" height="812" loading="lazy" data-parallax>
+      <img src="assets/arcadia.webp" alt="Portada de ARCADIA: un cocinero termina de emplatar mientras vierte aceite con una cuchara, con el nombre del restaurante superpuesto." width="1600" height="812" loading="lazy" decoding="async" data-parallax>
       <div class="case__body">
         <h3 class="case__title">ARCADIA · Bar-restaurante</h3>
         <p class="case__tag">Carta, pedido online y panel de gestión.</p>
@@ -297,7 +317,7 @@
       </fieldset>
       <label class="field"><span class="mono">Cuéntame un poco</span><textarea name="mensaje" rows="4" required></textarea></label>
       <input type="text" name="_gotcha" class="sr-only" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <p class="form__err" role="alert" data-form-err></p>
+      <p class="form__err" id="form-err" role="alert" data-form-err></p>
       <div class="form__foot">
         <p class="form__note">Solo uso estos datos para responderte.</p>
         <button type="submit" class="btn" data-form-send data-cursor="link">Enviar mensaje <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
