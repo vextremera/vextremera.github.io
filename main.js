@@ -132,7 +132,7 @@
 
   /* ─── Scroll: progreso, nav, texto, imagen del caso, proceso ─── */
   const bar = $('.progress');
-  const parallax = $('[data-parallax]');
+  const parallax = $$('[data-parallax]');
   const steps = $('.steps'), stepEls = $$('li', steps);
 
   const isMobile = () => matchMedia('(max-width: 900px)') /* mismo corte que styles.css */.matches;
@@ -160,11 +160,11 @@
     const lit = Math.floor(sp * wEls.length * 1.15);
     wEls.forEach((w, i) => w.classList.toggle('is-on', i < lit));
 
-    // la imagen del caso se desplaza un poco más despacio que la página
-    if (parallax && !reduce) {
-      const r = parallax.parentElement.getBoundingClientRect();
-      if (r.bottom > 0 && r.top < H) parallax.style.translate = `0 ${((r.top + r.height / 2 - H / 2) / H * -5).toFixed(2)}%`;
-    }
+    // las imágenes de los casos se desplazan un poco más despacio que la página
+    if (!reduce) parallax.forEach(img => {
+      const r = img.parentElement.getBoundingClientRect();
+      if (r.bottom > 0 && r.top < H) img.style.translate = `0 ${((r.top + r.height / 2 - H / 2) / H * -5).toFixed(2)}%`;
+    });
 
     // proceso
     const pr = steps.getBoundingClientRect();
