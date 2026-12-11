@@ -7,15 +7,6 @@
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
   const lerp = (a, b, t) => a + (b - a) * t;
 
-  // Tiempo real que ha tardado esta página en abrirse en este navegador (demo "Abre al instante").
-  const loadEl = $('[data-load]');
-  const showLoad = () => {
-    const n = performance.getEntriesByType('navigation')[0];
-    const ms = n && n.loadEventEnd ? n.loadEventEnd : performance.now();
-    loadEl.textContent = Math.max(.1, ms / 1000).toFixed(1).replace('.', ',');
-  };
-  if (loadEl) document.readyState === 'complete' ? setTimeout(showLoad, 0) : addEventListener('load', () => setTimeout(showLoad, 0));
-
   /* ─── Cursor ─── */
   const cursor = $('.cursor');
   if (fine && cursor) {
@@ -64,8 +55,8 @@
     $$('[data-count]', en.target).forEach(countUp);
     io.unobserve(en.target);
   }), { threshold: .25 });
-  $$('.title, .eyebrow, .steps li, .panel, .lab__p, .case, .case__facts').forEach(el => el.classList.add('reveal'));
-  $$('.reveal, .card').forEach(el => io.observe(el));
+  $$('.title, .eyebrow, .steps li, .bench__lead, .diary__p, .case, .case__facts').forEach(el => el.classList.add('reveal'));
+  $$('.reveal').forEach(el => io.observe(el));
 
   /* ─── Cifras de GitHub: las del HTML son de respaldo; si la API pública responde, se actualizan ─── */
   const ghStat = (key, url, pick) => {
@@ -139,18 +130,14 @@
     }
   });
 
-  /* ─── Scroll: progreso, nav, texto, tarjetas, imagen del caso, proceso ─── */
-  const stack = $('.stack'), cards = $$('.card', stack);
-  let tab = 92;
+  /* ─── Scroll: progreso, nav, texto, imagen del caso, proceso ─── */
   const bar = $('.progress');
   const parallax = $('[data-parallax]');
   const steps = $('.steps'), stepEls = $$('li', steps);
 
   const isMobile = () => matchMedia('(max-width: 900px)') /* mismo corte que styles.css */.matches;
   const measure = () => {
-    tab = parseFloat(getComputedStyle(stack).getPropertyValue('--tab')) || 92;
-    if (isMobile()) { cards.forEach(c => { c.style.transform = ''; c.style.filter = ''; }); return; }
-    if (menuOpen) closeMenu(false);
+    if (!isMobile() && menuOpen) closeMenu(false);
   };
 
   const onScroll = () => {
@@ -166,17 +153,6 @@
     lastY = y;
     const navMid = nav.offsetHeight * .5;
     nav.classList.toggle('is-on-accent', accentZones.some(z => { const r = z.getBoundingClientRect(); return r.top <= navMid && r.bottom > navMid; }));
-
-    // tarjetas: cada una se encoge y se apaga un poco cuando las siguientes la van tapando
-    if (!isMobile() && !reduce) {
-      const tops = cards.map(c => c.getBoundingClientRect().top);
-      const arrive = cards.map((c, i) => i === 0 ? 0 : clamp(1 - (tops[i] - tops[i - 1] - tab) / (cards[i - 1].offsetHeight - tab)));
-      cards.forEach((c, i) => {
-        let d = 0; for (let j = i + 1; j < cards.length; j++) d += arrive[j];
-        c.style.transform = d ? `scale(${1 - d * .03})` : '';
-        c.style.filter = d ? `brightness(${1 - d * .12})` : '';
-      });
-    }
 
     // texto
     const sr = st.getBoundingClientRect();
@@ -202,25 +178,14 @@
   addEventListener('load', () => { measure(); onScroll(); });
   measure(); onScroll();
 
-  /* ─── Laboratorio: reescribe los tokens de toda la página ─── */
-  const defaults = { h: 78, r: 18 };
-  const fmt = { h: v => v, r: v => v + 'px' };
-  const apply = (k, v) => {
-    if (k === 'h') root.style.setProperty('--hue', v);
-    if (k === 'r') root.style.setProperty('--radius', v + 'px');
-    window.dispatchEvent(new Event('tokens'));
-  };
-  $$('[data-var]').forEach(inp => {
-    const out = inp.nextElementSibling;
-    inp.addEventListener('input', () => { out.textContent = fmt[inp.dataset.var](+inp.value); apply(inp.dataset.var, +inp.value); measure(); onScroll(); });
-  });
+  /* ─── Tema claro / oscuro (botón de la navegación) ─── */
   const sw = $('[data-theme-toggle]');
   sw.addEventListener('click', () => {
     const flip = () => {
-      const light = sw.getAttribute('aria-checked') !== 'true';
-      sw.setAttribute('aria-checked', light);
+      const light = sw.getAttribute('aria-pressed') !== 'true';
+      sw.setAttribute('aria-pressed', light);
       root.dataset.theme = light ? 'light' : 'dark';
-      sw.nextElementSibling.textContent = light ? 'claro' : 'oscuro';
+      $('.sr-only', sw).textContent = light ? 'Tema oscuro' : 'Tema claro';
       window.dispatchEvent(new Event('tokens'));
     };
     if (!document.startViewTransition || reduce) { flip(); return; }
@@ -229,35 +194,123 @@
     root.style.setProperty('--vy', r.top + r.height / 2 + 'px');
     document.startViewTransition(flip);
   });
-  $('[data-reset]').addEventListener('click', () => {
-    $$('[data-var]').forEach(inp => {
-      inp.value = defaults[inp.dataset.var];
-      inp.nextElementSibling.textContent = fmt[inp.dataset.var](+inp.value);
-      apply(inp.dataset.var, +inp.value);
-    });
-    if (sw.getAttribute('aria-checked') === 'true') sw.click();
-    measure(); onScroll();
-  });
 
-  /* ─── Demo "Habla idiomas": la misma mini web en español, catalán e inglés ─── */
-  const langs = $('[data-langs]');
-  if (langs) {
+  /* ─── Banco de pruebas: una web de muestra que el visitante pone a prueba ───
+     Nada se mueve solo. Cada prueba deja una línea en el registro con lo que ha pasado de verdad. */
+  const bench = $('.bench');
+  if (bench) {
+    const rig = $('.rig', bench), track = $('.rig__track', bench), site = $('[data-site]', bench);
+    const range = $('[data-bench-width]', bench), grip = $('[data-bench-grip]', bench);
+    const pxEl = $('[data-bench-px]', bench), devEl = $('[data-bench-device]', bench), log = $('[data-bench-log]', bench);
+    const nf = (v, d = 1) => v.toLocaleString('es-ES', { minimumFractionDigits: d, maximumFractionDigits: d });
+
+    const note = (what, detail) => {
+      const empty = $('.log__empty', log);
+      if (empty) empty.hidden = true;
+      const li = document.createElement('li');
+      li.innerHTML = '<p><b></b> <span></span></p>';
+      $('b', li).textContent = what; $('span', li).textContent = detail;
+      log.append(li);
+      const items = $$('li:not(.log__empty)', log);
+      if (items.length > 3) log.removeChild(items[0]);
+    };
+
+    // 01 · Pantalla. Los cortes coinciden con los @container de .site en styles.css (640 y 480).
+    const MIN = 280;
+    let maxW = 1000, w = 1000, lastBand = null;
+    const device = v => v < 480 ? 'Móvil' : v < 768 ? 'Tablet' : 'Ordenador';
+    const band = v => v < 480 ? 0 : v < 640 ? 1 : 2;
+    const BAND_NOTE = [
+      'El menú se recoge en un botón y todo cabe en una columna.',
+      'La foto baja debajo del texto y la carta pasa a lista.',
+      'Menú completo y la carta en tres columnas.',
+    ];
+    const setW = v => {
+      w = Math.round(clamp(v, MIN, maxW));
+      rig.style.setProperty('--w', w + 'px');
+      range.value = w;
+      range.setAttribute('aria-valuetext', `${w} píxeles, ${device(w).toLowerCase()}`);
+      pxEl.textContent = w + ' px'; devEl.textContent = device(w);
+    };
+    const logWidth = () => {
+      const b = band(w); if (b === lastBand) return; lastBand = b;
+      const fits = site.scrollWidth <= site.clientWidth + 1; // comprobado en el momento, no supuesto
+      note(`${w} px · ${device(w)}.`, BAND_NOTE[b] + (fits ? ' Nada se sale por los lados.' : ''));
+    };
+    const fit = () => {
+      const was = w >= maxW, cs = getComputedStyle(rig);
+      maxW = Math.max(MIN, Math.floor(rig.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight)));
+      range.max = maxW; range.disabled = maxW < 480; rig.classList.toggle('is-fixed', range.disabled);
+      $('[data-bench-hint]', bench).textContent = range.disabled ? 'Ya la estás viendo a tamaño móvil. En un ordenador puedes estirarla.' : 'Arrastra la barra o el borde de la web.';
+      setW(was ? maxW : w);
+    };
+    fit(); lastBand = band(w);
+    addEventListener('resize', fit);
+    range.addEventListener('input', () => setW(+range.value));
+    range.addEventListener('change', logWidth);
+    grip.addEventListener('pointerdown', e => {
+      grip.setPointerCapture(e.pointerId); grip.classList.add('is-drag');
+      const left = track.getBoundingClientRect().left;
+      const move = ev => setW(ev.clientX - left);
+      const up = () => { grip.classList.remove('is-drag'); grip.removeEventListener('pointermove', move); logWidth(); };
+      grip.addEventListener('pointermove', move);
+      grip.addEventListener('pointerup', up, { once: true });
+      grip.addEventListener('pointercancel', up, { once: true });
+    });
+
+    // 02 · Conexión. Lo que pesa esta página se mide en el navegador del visitante.
+    // Perfiles: fibra; «Fast 4G» de Chrome DevTools; «Slow 4G», el que usa Lighthouse para móvil.
+    const NET = {
+      fibra: { name: 'Fibra', bps: 100e6, rtt: .01 },
+      '4g': { name: '4G', bps: 9e6, rtt: .06 },
+      lenta: { name: 'Mala cobertura', bps: 1.6e6, rtt: .15 },
+    };
+    const AVG = 2559 * 1024; // mediana de una página de inicio en móvil, Web Almanac 2025 (HTTP Archive)
+    const pageBytes = () => {
+      const all = [performance.getEntriesByType('navigation')[0], ...performance.getEntriesByType('resource')];
+      const t = all.reduce((s, e) => s + (e ? (e.transferSize || e.encodedBodySize || 0) : 0), 0);
+      return t > 20000 ? t : 260000; // respaldo si el navegador no da tamaños
+    };
+    const secs = (b, n) => 4 * n.rtt + b * 8 / n.bps; // cuatro idas y vueltas para conectar y pedir, más la descarga
+    const race = $('[data-race]', bench), meBar = $('[data-race-me]', race), themBar = $('[data-race-them]', race);
+    const meT = $('[data-race-me-t]', race), themT = $('[data-race-them-t]', race), raceNote = $('[data-race-note]', race);
+    const parts = $$('[data-at]', site);
+    let run = 0;
+    const runNet = key => {
+      const n = NET[key], mine = pageBytes(), tMe = secs(mine, n), tThem = secs(AVG, n);
+      const speed = Math.min(1, 6 / tThem); // como mucho seis segundos de animación; las dos barras van a la misma escala
+      raceNote.textContent = `Esta página pesa ${nf(mine / 1024, 0)} KB, medido ahora en tu navegador. La web media en móvil pesa ${nf(AVG / 1024, 0)} KB (Web Almanac 2025).` + (speed < 1 ? ` Animación acelerada ×${nf(1 / speed)}.` : '');
+      const id = ++run, t0 = performance.now();
+      const paint = sim => {
+        const fMe = clamp(sim / tMe), fThem = clamp(sim / tThem);
+        meBar.style.setProperty('--f', fMe); themBar.style.setProperty('--f', fThem);
+        meT.textContent = nf(Math.min(sim, tMe)) + ' s'; themT.textContent = nf(Math.min(sim, tThem)) + ' s';
+        parts.forEach(el => el.classList.toggle('is-wait', fMe < +el.dataset.at));
+      };
+      const done = () => note(`${n.name}.`, `Esta página carga en ${nf(tMe)} s. La web media, en ${nf(tThem)} s.`);
+      if (reduce) { paint(tThem); done(); return; }
+      (function step(now) {
+        if (id !== run) return;
+        const sim = (now - t0) / 1000 * (1 / speed);
+        paint(sim);
+        if (sim < tThem) requestAnimationFrame(step); else done();
+      })(t0);
+    };
+    $$('[data-bench-net] input', bench).forEach(r => r.addEventListener('change', () => runNet(r.value)));
+
+    // 03 · Idioma
     const TEXTS = {
-      es: { title: 'Bienvenidos', text: 'Reserva tu mesa en un minuto.', cta: 'Reservar' },
-      ca: { title: 'Benvinguts', text: 'Reserva la teva taula en un minut.', cta: 'Reservar' },
-      en: { title: 'Welcome', text: 'Book your table in a minute.', cta: 'Book now' },
+      es: { nav1: 'Carta', nav2: 'Reservas', nav3: 'Dónde estamos', kicker: 'Lloret de Mar · desde 1987', h: 'Tapas frente al mar', p: 'Cocina de siempre, vermut a mediodía y la mesa con vistas que te guardamos.', cta: 'Reservar mesa', d1: 'Patatas bravas', d2: 'Pulpo a la brasa', d3: 'Vermut de la casa', foot: 'Abierto todos los días de 12 a 24 h' },
+      ca: { nav1: 'Carta', nav2: 'Reserves', nav3: 'On som', kicker: 'Lloret de Mar · des de 1987', h: 'Tapes davant del mar', p: 'Cuina de sempre, vermut al migdia i la taula amb vistes que et guardem.', cta: 'Reservar taula', d1: 'Patates braves', d2: 'Pop a la brasa', d3: 'Vermut de la casa', foot: 'Obert cada dia de 12 a 24 h' },
+      en: { nav1: 'Menu', nav2: 'Bookings', nav3: 'Find us', kicker: 'Lloret de Mar · since 1987', h: 'Tapas by the sea', p: 'Classic cooking, vermouth at noon and the table with a view we keep for you.', cta: 'Book a table', d1: 'Patatas bravas', d2: 'Grilled octopus', d3: 'House vermouth', foot: 'Open every day, 12 pm to midnight' },
     };
-    const order = Object.keys(TEXTS);
-    const site = $('.langs__site', langs), btns = $$('[data-lang]', langs), slots = $$('[data-l]', site);
-    let cur = 'es', auto = !reduce; // va rotando solo hasta que alguien elige un idioma
-    const setLang = k => {
-      cur = k; site.lang = k;
-      slots.forEach(el => el.textContent = TEXTS[k][el.dataset.l]);
-      btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === k));
-      site.classList.remove('is-swap'); void site.offsetWidth; site.classList.add('is-swap');
-    };
-    btns.forEach(b => b.addEventListener('click', () => { auto = false; site.setAttribute('aria-live', 'polite'); setLang(b.dataset.lang); }));
-    setInterval(() => { if (auto && !document.hidden) setLang(order[(order.indexOf(cur) + 1) % order.length]); }, 2600);
+    const LANG = { es: 'Español', ca: 'Català', en: 'English' };
+    const slots = $$('[data-t]', site);
+    $$('[data-bench-lang] input', bench).forEach(r => r.addEventListener('change', () => {
+      const k = r.value; site.lang = k;
+      slots.forEach(el => { el.textContent = TEXTS[k][el.dataset.t]; });
+      note(`${LANG[k]}.`, `${slots.length} textos cambiados y la página marcada como lang="${k}" para Google y los lectores de pantalla.`);
+    }));
   }
 
   /* ─── Formulario de contacto ───
